@@ -1,0 +1,5 @@
+"variable","A","B","semilla","aprobados","apto","n_A","n_B","sin_invarianza","contrastes","diferencias"
+"GEN","Mujer","Hombre",20261327,4,TRUE,155,273,"",5,"H2, H3"
+"OCC","Estudia","Trabaja",20261328,3,FALSE,184,124,"PE",0,NA
+"OCC","Estudia","Ambas",20261329,4,TRUE,184,106,"",5,"Ninguna"
+"OCC","Trabaja","Ambas",20261330,4,TRUE,124,106,"",5,"Ninguna"

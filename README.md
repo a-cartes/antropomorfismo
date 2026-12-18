@@ -20,16 +20,24 @@ El efecto indirecto total del antropomorfismo percibido (AP) sobre BI fue de 0,3
 
 ## Análisis complementarios
 
-La tabla resume los análisis realizados. El apartado de MGA incluye los archivos reproducibles de la comparación por encuesta. Los análisis por género y actividad laboral se consignan aquí como antecedentes, sin archivos de detalle en esta versión.
+Los análisis multigrupo (MGA) comparan las cinco rutas del modelo original con AP3. Se realizaron por separado para género, actividad laboral y encuesta de origen. El modelo de ADANCO incorpora los tres controles continuos en la ecuación de facilidad de uso percibida.
 
 | Procedimiento | Estado |
 | --- | --- |
 | Modelo con controles continuos | Estimado con 434 casos y tres controles hacia PEOU. |
-| MICOM y MGA por género | Realizados con 428 casos. Se observaron diferencias en H2 y H3. |
-| Actividad laboral | MICOM en tres pares. Dos admiten el MGA completo. Estudia frente a trabaja no cumple en PE. |
+| [MICOM y MGA por género](MGA_demografico/README.md) | 428 participantes. Se detectaron diferencias en H2 y H3. |
+| [MICOM y MGA por actividad laboral](MGA_demografico/Comparaciones.csv) | 414 participantes. Dos de los tres pares admitieron el MGA completo. En esos dos pares no se detectaron diferencias significativas. |
 | Efectos indirectos | Estimados en 434 casos, con intervalos bootstrap para los tres recorridos y su suma. |
 
-## Análisis multigrupo de Henseler
+## MICOM y MGA por género y actividad laboral
+
+[Resultados y reproducción en R](MGA_demografico/README.md) · [Código del análisis](MGA_demografico/Analisis.R) · [16 contrastes MICOM](MGA_demografico/MICOM_paso2.csv) · [15 contrastes MGA](MGA_demografico/MGA_Henseler.csv) · [Diagnóstico](MGA_demografico/Diagnostico.csv)
+
+El paso 2 de MICOM se cumplió en los cuatro constructos al comparar mujeres y hombres. La asociación entre antropomorfismo y expectativa de desempeño (H2) fue mayor en hombres. La asociación entre facilidad de uso y expectativa de desempeño (H3) fue mayor en mujeres.
+
+En la comparación entre quienes solo estudian y quienes solo trabajan, la expectativa de desempeño (PE) no cumplió el paso 2 (p = 0,0401). Se omitió el MGA completo de ese par. Los otros dos pares se analizaron con el grupo que estudia y trabaja. En este grupo se descartó el 25,3 % de las remuestras de la serie principal por inadmisibilidad. Los resultados son exploratorios.
+
+## Análisis multigrupo de Henseler por encuesta de origen
 
 El [MGA con 434 respuestas y AP3](MGA/README.md) compara cinco rutas entre los diez pares de encuestas. Se detectaron tres diferencias al 5 % en la ejecución principal. Dos se mantuvieron al cambiar las semillas. La comparación de H1 entre E1 y E4 quedó en el límite. En E2 y E3 más de la mitad de las remuestras fueron inadmisibles, por lo que se requiere cautela.
 

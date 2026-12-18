@@ -1,0 +1,10 @@
+"variable","codigo","grupo","comparar","n","E1","E2","E3","E4","E5"
+"GEN",0,"Mujer",TRUE,155,39,33,32,38,13
+"GEN",1,"Hombre",TRUE,273,125,16,23,62,47
+"GEN",2,"Sin respuesta",FALSE,6,4,0,0,2,0
+"OCC",0,"Estudia",TRUE,184,86,33,7,27,31
+"OCC",1,"Trabaja",TRUE,124,16,4,31,57,16
+"OCC",2,"Ambas",TRUE,106,66,11,7,12,10
+"OCC",3,"Desempleo",FALSE,8,0,1,4,2,1
+"OCC",4,"Jubilacion",FALSE,6,0,0,1,4,1
+"OCC",5,"Otra",FALSE,6,0,0,5,0,1
