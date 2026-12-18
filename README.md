@@ -1,4 +1,41 @@
-# Invarianza composicional entre cinco encuestas
+# Antropomorfismo y uso de IAGen para buscar información de salud
+
+## Modelo de ADANCO con 434 participantes
+
+[Base de 434 respuestas](ADANCO_434_Ampliacion.xlsx) · [Proyecto editable](modelo-antropomorfismo.cmq) · [Diagrama](Imagen-modelo.png) · [Informe de ADANCO](result-antropomorfismo.html)
+
+El proyecto contiene los 434 casos de la hoja `Ampliacion`. El Excel de importación tiene una sola hoja con las 28 columnas originales. Para consultar el informe con sus gráficos y estilos, [descargar el repositorio](https://github.com/a-cartes/antropomorfismo/archive/refs/heads/main.zip), descomprimirlo y abrir `result-antropomorfismo.html` en el navegador.
+
+Se conservaron los 15 indicadores, incluido AP3. La edad en años, la experiencia con IAGen en meses y la educación formal en años se incluyeron como controles de la facilidad de uso percibida (PEOU). El informe corresponde a ADANCO 2.4.1, modo A consistente (PLSc), ponderación factorial, 4.999 remuestras bootstrap y semilla 0.
+
+![Modelo con las cinco rutas principales y los tres controles hacia PEOU](Imagen-modelo.png)
+
+| Variable explicada | R² |
+| --- | ---: |
+| Facilidad de uso percibida (PEOU) | 0,2118 |
+| Expectativa de desempeño (PE) | 0,3052 |
+| Intención de uso (BI) | 0,4289 |
+
+El efecto indirecto total del antropomorfismo percibido (AP) sobre BI fue de 0,3210 (IC del 95 % de 0,2525 a 0,3978). El modelo estimado presenta un SRMR de 0,0408, superior al percentil 95 de 0,0354. Los resultados del modelo conjunto deben interpretarse junto con las diferencias entre encuestas descritas en el MGA.
+
+## Análisis complementarios
+
+La tabla resume los análisis realizados. El apartado de MGA incluye los archivos reproducibles de la comparación por encuesta. Los análisis por género y actividad laboral se consignan aquí como antecedentes, sin archivos de detalle en esta versión.
+
+| Procedimiento | Estado |
+| --- | --- |
+| Modelo con controles continuos | Estimado con 434 casos y tres controles hacia PEOU. |
+| MICOM y MGA por género | Realizados con 428 casos. Se observaron diferencias en H2 y H3. |
+| Actividad laboral | MICOM en tres pares. Dos admiten el MGA completo. Estudia frente a trabaja no cumple en PE. |
+| Efectos indirectos | Estimados en 434 casos, con intervalos bootstrap para los tres recorridos y su suma. |
+
+## Análisis multigrupo de Henseler
+
+El [MGA con 434 respuestas y AP3](MGA/README.md) compara cinco rutas entre los diez pares de encuestas. Se detectaron tres diferencias al 5 % en la ejecución principal. Dos se mantuvieron al cambiar las semillas. La comparación de H1 entre E1 y E4 quedó en el límite. En E2 y E3 más de la mitad de las remuestras fueron inadmisibles, por lo que se requiere cautela.
+
+[Informe del MGA](MGA/Informe_MGA.html) · [50 contrastes](MGA/MGA_Henseler.csv) · [Código en R](MGA/MGA.R) · [Diagnóstico](MGA/Diagnostico.csv)
+
+## MICOM por encuesta de origen
 
 Estudio de antropomorfismo e intención de uso de IAGen para buscar información de salud. Se evalúa el paso 2 de MICOM para comparar encuestas de origen.
 
@@ -18,7 +55,7 @@ Con las primeras 9.999 permutaciones se reproducen los 39 de 40 contrastes del c
 
 La variable `Encuesta` de la columna Z define los grupos. Se usan los 15 indicadores de A a O (AP1–AP3, PEOU1–PEOU4, PE1–PE4 y BI1–BI4). No se modifican respuestas ni se imputan datos. Las variables demográficas quedan fuera de esta comparación.
 
-## Cómo reproducir el análisis
+## Cómo reproducir el MICOM en R
 
 Mantener la estructura de carpetas y el orden de las filas del Excel. El análisis se ejecutó con R 4.6.2, readxl 1.6.0 y plspm 0.6.0. Las versiones completas se encuentran en [sesion.txt](MICOM/sesion.txt). El cálculo reutiliza rutinas internas de plspm y verifica los pesos contra la función pública `plspm.fit` en los cinco grupos. Se recomienda usar la misma versión del paquete.
 
@@ -40,7 +77,7 @@ También se puede ejecutar `source("MICOM/MICOM.R", encoding = "UTF-8")` desde R
 - [verificar.R](MICOM/verificar.R) contrasta la hoja `Trazabilidad` y los 15 ítems con las cinco bases limpias. Usa `Tomas_limpio.xlsx` para E2. Esta comprobación opcional escribe [verificacion.csv](MICOM/verificacion.csv) y no altera las bases.
 - [MICOM.R](MICOM/MICOM.R) estima los pesos y ejecuta las permutaciones desde cero. Vuelve a generar los dos CSV de resultados y el registro de sesión. Al finalizar, llama a [informe.R](MICOM/informe.R) para regenerar el HTML. Los resultados se guardan en `MICOM/`.
 
-## Modelo y criterio
+## Modelo y criterio del MICOM
 
 Se estiman las mismas cinco rutas en todos los grupos. AP predice PEOU y PE. PEOU predice PE y BI. PE predice BI. Se utiliza PLS en modo A con esquema factorial, indicadores estandarizados, tolerancia de 10⁻⁶ y un límite de 200 iteraciones.
 
@@ -50,4 +87,4 @@ El criterio es *c* observada ≥ percentil 5 de su distribución de permutación
 
 El paso 1 requiere documentar que los grupos comparten el instrumento, la codificación, el tratamiento de los datos y la especificación del modelo. La verificación de celdas permite rastrear los datos utilizados. La equivalencia de los procedimientos de recolección y depuración se revisa con el protocolo del estudio.
 
-Con los pasos 1 y 2 se puede comparar por MGA los coeficientes estandarizados de las rutas entre encuestas. El análisis aquí se limita al paso 2. No contrasta diferencias de rutas ni acredita homogeneidad para agrupar las cinco encuestas. Véase [Henseler, Ringle y Sarstedt (2016), figura 2 y pp. 412–415](https://ris.utwente.nl/ws/portalfiles/portal/287320134/2016_IMR_Henseler_Ringle_Sarstedt.pdf#page=8).
+Con los pasos 1 y 2 se pueden comparar por MGA los coeficientes estandarizados de las rutas entre encuestas. El MICOM de este estudio se limita al paso 2. La invarianza parcial no acredita homogeneidad para agrupar las cinco encuestas. Véase [Henseler, Ringle y Sarstedt (2016), figura 2 y pp. 412–415](https://ris.utwente.nl/ws/portalfiles/portal/287320134/2016_IMR_Henseler_Ringle_Sarstedt.pdf#page=8).
