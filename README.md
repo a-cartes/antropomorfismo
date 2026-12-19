@@ -93,37 +93,7 @@ El MGA por encuesta detectó diferencias en H3 entre E1 y E2, y entre E1 y E4. A
 
 ## Preguntas del instrumento
 
-Enunciados registrados en el diccionario de datos. Los 15 ítems de los constructos se respondieron en una escala Likert de 1 a 5.
-
-### Ítems del modelo
-
-| Ítem | Enunciado |
-| --- | --- |
-| `AP1` | Cuando uso IA generativa para buscar información de salud, la herramienta parece natural y no da una sensación de ser falsa o artificial |
-| `AP2` | Cuando uso IA generativa para buscar información de salud, la herramienta parece ser consciente de lo que hace |
-| `AP3` | Cuando uso IA generativa para buscar información de salud, la herramienta parece más humana y no da la sensación de ser una máquina |
-| `PEOU1` | Aprender a usar IA generativa para buscar información de salud me resulta fácil |
-| `PEOU2` | Me resulta fácil formular preguntas de salud a una herramienta de IA generativa |
-| `PEOU3` | Interactuar con una herramienta de IA generativa para buscar información de salud es claro y comprensible |
-| `PEOU4` | Me resulta sencillo obtener respuestas útiles de una herramienta de IA generativa sobre temas de salud |
-| `PE1` | Usar IA generativa para buscar información de salud me ayuda a encontrar información de manera más eficiente |
-| `PE2` | Usar IA generativa para buscar información de salud me ayuda a comprender mejor temas de salud |
-| `PE3` | Usar IA generativa para buscar información de salud mejora mi capacidad para obtener información relevante |
-| `PE4` | La IA generativa es útil cuando necesito información inicial sobre un tema de salud |
-| `BI1` | Tengo intención de usar IA generativa para buscar información de salud en el futuro |
-| `BI2` | Probablemente continuaré usando IA generativa para buscar información de salud |
-| `BI3` | Consideraré usar IA generativa cuando necesite orientación informativa inicial sobre salud |
-| `BI4` | Es probable que use IA generativa como apoyo para buscar información de salud cuando tenga dudas sobre un tema de salud |
-
-### Preguntas de caracterización
-
-| Variable | Pregunta |
-| --- | --- |
-| `AGE` | ¿Cuál es su edad en años cumplidos? |
-| `GEN` | ¿Con qué género se identifica? |
-| `GenAI_EXP` | ¿Cuánto tiempo de experiencia tiene en el uso de IAG (ChatGPT u otros) en meses? |
-| `EDU` | ¿Cuál es número de años de educación formal (obligatoria y superior) que ha completado? |
-| `OCC` | ¿Cuál es su situación principal actual? |
+Los ítems se respondieron en una escala Likert de **1 (Totalmente en desacuerdo)** a **5 (Totalmente de acuerdo)**. El [anexo del cuestionario](Anexo_cuestionario.md) reúne las cinco opciones con sus códigos, los 15 enunciados y las cinco preguntas de caracterización.
 
 ## Informes y reproducción
 
