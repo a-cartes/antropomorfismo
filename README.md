@@ -1,8 +1,6 @@
 # Antropomorfismo e intención de usar IA generativa para buscar información de salud
 
-El modelo con **434 participantes** explicó el **42,9 % de la variación en la intención de uso**. El antropomorfismo percibido se asoció indirectamente con esa intención a través de la facilidad de uso y la expectativa de desempeño (β = 0,3210, IC del 95 % de 0,2525 a 0,3978).
-
-## Muestra y depuración
+## Descripción de la muestra
 
 Se revisaron por separado los valores atípicos, las respuestas repetitivas y la coherencia demográfica de cada encuesta. Se documentó la selección de los casos en la hoja `Trazabilidad`. Los resultados de esta página corresponden a la hoja `Ampliacion` del [consolidado de 434 respuestas](Integracion_E2_ADANCO.xlsx).
 
@@ -10,7 +8,29 @@ Se revisaron por separado los valores atípicos, las respuestas repetitivas y la
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Participantes | 168 | 49 | 55 | 102 | 60 | **434** |
 
+| Variable | Media | Desviación estándar | Mediana | Mínimo–máximo |
+| --- | ---: | ---: | ---: | ---: |
+| Edad (años) | 27,56 | 10,54 | 23 | 18–68 |
+| Experiencia con IAGen (meses) | 20,39 | 11,37 | 20 | 0–60 |
+| Educación formal declarada (años) | 13,83 | 3,95 | 14 | 1–25 |
+
+La escolaridad se resume según lo declarado. De los 46 registros con 1 a 10 años, 35 corresponden a E4.
+
+| Variable | Categoría | n | % de la muestra |
+| --- | --- | ---: | ---: |
+| Género | Mujer | 155 | 35,7 % |
+| Género | Hombre | 273 | 62,9 % |
+| Género | Prefiere no responder | 6 | 1,4 % |
+| Actividad laboral | Solo estudia | 184 | 42,4 % |
+| Actividad laboral | Solo trabaja | 124 | 28,6 % |
+| Actividad laboral | Estudia y trabaja | 106 | 24,4 % |
+| Actividad laboral | Desempleo | 8 | 1,8 % |
+| Actividad laboral | Jubilación | 6 | 1,4 % |
+| Actividad laboral | Otra | 6 | 1,4 % |
+
 ## Modelo principal en ADANCO
+
+El modelo explicó el **42,9 % de la variación en la intención de uso**. El antropomorfismo percibido se asoció indirectamente con esa intención a través de la facilidad de uso y la expectativa de desempeño (β = 0,3210, IC del 95 % de 0,2525 a 0,3978).
 
 Se estimó el modelo original con los 15 ítems, incluido AP3, mediante PLS consistente (PLSc), ponderación factorial y 4.999 remuestras bootstrap. Los tres controles continuos se incluyeron como predictores de PEOU.
 
