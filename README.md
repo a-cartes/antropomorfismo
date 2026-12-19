@@ -28,6 +28,26 @@ La escolaridad se resume según lo declarado. De los 46 registros con 1 a 10 añ
 | Actividad laboral | Jubilación | 6 | 1,4 % |
 | Actividad laboral | Otra | 6 | 1,4 % |
 
+## Variables y codificación
+
+El [diccionario de datos en Excel](Diccionario_datos.xlsx) contiene las preguntas y los códigos de respuesta. La tabla documenta cómo se registraron las variables en origen y cómo se usaron en la base final de 434 casos.
+
+| Variable | Qué mide | Tipo en origen | Registro y uso en la base final |
+| --- | --- | --- | --- |
+| `AP1`–`AP3` | Antropomorfismo percibido de la IAGen | Ítems ordinales Likert de 1 a 5 | Tres indicadores del constructo AP, con códigos 1–5. |
+| `PEOU1`–`PEOU4` | Facilidad de uso percibida | Ítems ordinales Likert de 1 a 5 | Cuatro indicadores del constructo PEOU, con códigos 1–5. |
+| `PE1`–`PE4` | Expectativa de desempeño al buscar información de salud | Ítems ordinales Likert de 1 a 5 | Cuatro indicadores del constructo PE, con códigos 1–5. |
+| `BI1`–`BI4` | Intención de usar IAGen para buscar información de salud | Ítems ordinales Likert de 1 a 5 | Cuatro indicadores del constructo BI, con códigos 1–5. |
+| `AGE` | Edad en años cumplidos | Cuantitativa discreta | Años, modelados como covariable continua de PEOU. |
+| `GenAI_EXP` | Experiencia con IAGen en meses | Cuantitativa discreta | Meses, modelados como covariable continua de PEOU. |
+| `EDU` | Años declarados de educación formal completada | Cuantitativa discreta | Años declarados, modelados como covariable continua de PEOU. |
+| `GEN` | Género declarado | Nominal, con etiquetas de texto o códigos según la encuesta | Nominal codificada como 0 = mujer, 1 = hombre y 2 = prefiere no responder. Variable de agrupación. |
+| `OCC` | Situación laboral o de estudio | Nominal, con etiquetas de texto o códigos según la encuesta | Nominal codificada como 0 = estudia, 1 = trabaja, 2 = estudia y trabaja, 3 = desempleo, 4 = jubilación y 5 = otra. Variable de agrupación. |
+| `Encuesta` | Encuesta de procedencia | Identificador del archivo de origen | Campo nominal incorporado al consolidar, con códigos 1–5 para E1–E5. Variable de agrupación. |
+| Columnas `D_*` | Pertenencia a categorías de género y actividad laboral | Derivadas de `GEN` y `OCC` | Siete columnas binarias (1 indica pertenencia a la categoría). Para el análisis final por grupos se utilizaron directamente `GEN` y `OCC`. |
+
+En E2 y E3, las etiquetas de género y actividad laboral se convirtieron a los códigos comunes. En E4, los códigos de género 1, 2 y 3 se convirtieron en 1, 0 y 2, respectivamente. A los códigos de actividad laboral de E4 se les restó una unidad. Estas operaciones armonizan las categorías y conservan su naturaleza nominal.
+
 ## Modelo principal en ADANCO
 
 El modelo explicó el **42,9 % de la variación en la intención de uso**. El antropomorfismo percibido se asoció indirectamente con esa intención a través de la facilidad de uso y la expectativa de desempeño (β = 0,3210, IC del 95 % de 0,2525 a 0,3978).
