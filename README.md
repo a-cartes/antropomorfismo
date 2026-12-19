@@ -1,4 +1,4 @@
-# Antropomorfismo e intención de usar IA generativa para buscar información de salud
+# Antropomorfismo e intención de usar IA generativa para buscar información de salud (actualizado 19-12-2026 10:00 am)
 
 ## Descripción de la muestra
 
