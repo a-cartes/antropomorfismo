@@ -38,9 +38,9 @@ Consulta las [preguntas del instrumento](#preguntas-del-instrumento) y los códi
 | `PEOU1`–`PEOU4` | Facilidad de uso percibida | Ítems ordinales Likert de 1 a 5 | Cuatro indicadores del constructo PEOU, con códigos 1–5. |
 | `PE1`–`PE4` | Expectativa de desempeño al buscar información de salud | Ítems ordinales Likert de 1 a 5 | Cuatro indicadores del constructo PE, con códigos 1–5. |
 | `BI1`–`BI4` | Intención de usar IAGen para buscar información de salud | Ítems ordinales Likert de 1 a 5 | Cuatro indicadores del constructo BI, con códigos 1–5. |
-| `AGE` | Edad en años cumplidos | Cuantitativa discreta | Años, modelados como covariable continua de PEOU. |
-| `GenAI_EXP` | Experiencia con IAGen en meses | Cuantitativa discreta | Meses, modelados como covariable continua de PEOU. |
-| `EDU` | Años declarados de educación formal completada | Cuantitativa discreta | Años declarados, modelados como covariable continua de PEOU. |
+| `AGE` | Edad en años cumplidos | Cuantitativa discreta | Años, modelados como control continuo hacia BI. |
+| `GenAI_EXP` | Experiencia con IAGen en meses | Cuantitativa discreta | Meses, modelados como control continuo hacia BI. |
+| `EDU` | Años declarados de educación formal completada | Cuantitativa discreta | Años declarados, modelados como control continuo hacia BI. |
 | `GEN` | Género declarado | Nominal, con etiquetas de texto o códigos según la encuesta | Nominal codificada como 0 = mujer, 1 = hombre y 2 = prefiere no responder. Variable de agrupación. |
 | `OCC` | Situación laboral o de estudio | Nominal, con etiquetas de texto o códigos según la encuesta | Nominal codificada como 0 = estudia, 1 = trabaja, 2 = estudia y trabaja, 3 = desempleo, 4 = jubilación y 5 = otra. Variable de agrupación. |
 | `Encuesta` | Encuesta de procedencia | Identificador del archivo de origen | Campo nominal incorporado al consolidar, con códigos 1–5 para E1–E5. Variable de agrupación. |
@@ -48,29 +48,23 @@ Consulta las [preguntas del instrumento](#preguntas-del-instrumento) y los códi
 
 En E2 y E3, las etiquetas de género y actividad laboral se convirtieron a los códigos comunes. En E4, los códigos de género 1, 2 y 3 se convirtieron en 1, 0 y 2, respectivamente. A los códigos de actividad laboral de E4 se les restó una unidad. Estas operaciones armonizan las categorías y conservan su naturaleza nominal.
 
-## Modelo principal en ADANCO
+## Modelo principal con 434 participantes
 
-El modelo explicó el **42,9 % de la variación en la intención de uso**. El antropomorfismo percibido se asoció indirectamente con esa intención a través de la facilidad de uso y la expectativa de desempeño (β = 0,3210, IC del 95 % de 0,2525 a 0,3978).
+El modelo explicó el **43,2 % de la variación en la intención de uso**. El antropomorfismo percibido se asoció indirectamente con esa intención a través de la facilidad de uso y la expectativa de desempeño (β = 0,3169, IC del 95 % de 0,2489 a 0,3939).
 
-Se estimó el modelo original con los 15 ítems, incluido AP3, mediante PLS consistente (PLSc), ponderación factorial y 4.999 remuestras bootstrap. Los tres controles continuos se incluyeron como predictores de PEOU.
+El modelo exploratorio conserva los 15 ítems, incluido AP3. Edad, experiencia con IAGen y educación formal se incorporan como controles de un solo indicador con rutas directas hacia BI. La especificación del [proyecto de ADANCO](modelo-antropomorfismo.cmq) se reprodujo en R con PLS consistente, ponderación factorial e intervalos percentiles obtenidos con 4.999 remuestras bootstrap.
 
-| Hipótesis y relación | β | IC del 95 % | p bilateral |
-| --- | ---: | --- | ---: |
-| H1. Antropomorfismo → Facilidad de uso | 0,4522 | 0,3519 a 0,5550 | < 0,001 |
-| H2. Antropomorfismo → Expectativa de desempeño | 0,2324 | 0,0882 a 0,3717 | 0,0011 |
-| H3. Facilidad de uso → Expectativa de desempeño | 0,4081 | 0,2890 a 0,5322 | < 0,001 |
-| H4. Facilidad de uso → Intención de uso | 0,2813 | 0,1533 a 0,4014 | < 0,001 |
-| H5. Expectativa de desempeño → Intención de uso | 0,4647 | 0,3493 a 0,5795 | < 0,001 |
+| Hipótesis y relación | β | IC del 95 % |
+| --- | ---: | ---: |
+| H1. Antropomorfismo → Facilidad de uso | 0,4466 | 0,3435 a 0,5507 |
+| H2. Antropomorfismo → Expectativa de desempeño | 0,2324 | 0,0842 a 0,3726 |
+| H3. Facilidad de uso → Expectativa de desempeño | 0,4080 | 0,2837 a 0,5302 |
+| H4. Facilidad de uso → Intención de uso | 0,2814 | 0,1560 a 0,4035 |
+| H5. Expectativa de desempeño → Intención de uso | 0,4614 | 0,3512 a 0,5717 |
 
-| Control hacia la facilidad de uso (PEOU) | β | IC del 95 % | p bilateral |
-| --- | ---: | --- | ---: |
-| Edad en años | 0,0779 | −0,0166 a 0,1686 | 0,1009 |
-| Experiencia con IAGen en meses | 0,1062 | 0,0026 a 0,2023 | 0,0362 |
-| Educación formal en años | −0,0021 | −0,0875 a 0,0869 | 0,9608 |
+Los R² fueron **0,1995** para facilidad de uso, **0,3051** para expectativa de desempeño y **0,4324** para intención de uso. El **SRMR de 0,0408** queda bajo la referencia de **0,08** para el ajuste aproximado. Se usa como diagnóstico complementario a los coeficientes de las rutas y los R². [Hair et al. (2019)](https://doi.org/10.1108/EBR-11-2018-0203) y [Henseler et al. (2016)](https://doi.org/10.1108/IMDS-09-2015-0382).
 
-Los R² fueron **0,2118** para facilidad de uso, **0,3052** para expectativa de desempeño y **0,4289** para intención de uso. Los intervalos se calcularon con percentiles del bootstrap.
-
-[Diagrama del modelo](Imagen-modelo.png) · [Proyecto de ADANCO](modelo-antropomorfismo.cmq) · [Base para ADANCO](ADANCO_434_Ampliacion.xlsx) · [Informe de ADANCO](result-antropomorfismo.html)
+[Diagrama del modelo en ADANCO](Imagen-modelo.png) · [Base de 434 casos](ADANCO_434_Ampliacion.xlsx) · [Anexo de ajuste y controles](Anexo_AP3_y_controles.md)
 
 ## MICOM y análisis multigrupo en R
 
@@ -88,7 +82,7 @@ El MGA por encuesta detectó diferencias en H3 entre E1 y E2, y entre E1 y E4. A
 
 ## Limitaciones
 
-- El SRMR del modelo general fue **0,0408** y superó el percentil 95 del bootstrap (**0,0354**). La prueba rechazó el ajuste exacto al 5 %.
+- La prueba de ajuste exacto rechaza el modelo con los tres indicadores de AP. La carga de AP3 (0,5794) y la reducción del SRMR al retirarlo sugieren que este ítem contribuye al desajuste. Las diferencias de traducción o de contexto son explicaciones posibles. [Sensibilidad con y sin AP3](Anexo_AP3_y_controles.md#ajuste-bootstrap).
 - En el grupo que estudia y trabaja, **2.533 de 9.999 remuestras (25,3 %)** fueron inadmisibles. Las comparaciones laborales se interpretan como exploratorias. En el MGA por encuesta, más de la mitad de las remuestras de E2 y E3 fueron inadmisibles.
 
 ## Preguntas del instrumento
@@ -97,6 +91,7 @@ Los ítems se respondieron en una escala Likert de **1 (Totalmente en desacuerdo
 
 ## Informes y reproducción
 
+- [Anexo de ajuste y controles](Anexo_AP3_y_controles.md). Comparación con y sin AP3 y código en R.
 - [MICOM entre las cinco encuestas](MICOM/README.md). Procedimiento, código en R, informe y tablas por par y constructo.
 - [MGA por encuesta de origen](MGA/README.md). Coeficientes por grupo, 50 contrastes y diagnóstico de remuestreo.
 - [MICOM y MGA por género y actividad laboral](MGA_demografico/README.md). Tablas completas y código en R.
