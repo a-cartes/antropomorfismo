@@ -1,4 +1,4 @@
-# Antropomorfismo e intención de usar IA generativa para buscar información de salud (actualizado 19-12-2026 10:00 am)
+# Antropomorfismo e intención de usar IA generativa para buscar información de salud
 
 ## Descripción de la muestra
 
@@ -66,6 +66,20 @@ Los R² fueron **0,1995** para facilidad de uso, **0,3051** para expectativa de 
 
 [Diagrama del modelo en ADANCO](Imagen-modelo.png) · [Base de 434 casos](ADANCO_434_Ampliacion.xlsx) · [Anexo de ajuste y controles](Anexo_AP3_y_controles.md)
 
+## Importancia y desempeño para la intención de uso (IPMA)
+
+El [IPMA](IPMA_BI_434/README.md) evalúa qué factores tienen mayor importancia para la intención de uso (BI) y qué puntuación reciben en la muestra. Se mantuvieron los 434 casos, AP3 y los controles de edad, experiencia y educación hacia BI. En el mapa, «utilidad percibida» corresponde al mismo bloque PE1–PE4 que «expectativa de desempeño» en el modelo principal.
+
+| Antecedente | Importancia | IC del 95 % de la importancia | Desempeño sobre 100 |
+| --- | ---: | ---: | ---: |
+| Facilidad de uso percibida (PEOU) | 0,466 | 0,375 a 0,562 | 73,84 |
+| Utilidad percibida (PE) | 0,439 | 0,332 a 0,552 | 72,58 |
+| Antropomorfismo percibido (AP) | 0,224 | 0,173 a 0,284 | 65,20 |
+
+La importancia se calculó como el efecto total no estandarizado en un modelo auxiliar PLS en modo A. La facilidad de uso y la utilidad percibida tuvieron mayor importancia que el antropomorfismo. Las 4.999 remuestras no permitieron establecer cuál de las dos tuvo mayor importancia (diferencia de 0,027, IC del 95 % de −0,118 a 0,171).
+
+[Código en R](IPMA_BI_434/IPMA.R) · [Informe en Word](IPMA_BI_434/Resultados/Informe_IPMA_BI.docx) · [Mapa en PDF](IPMA_BI_434/Resultados/Mapa_IPMA_BI.pdf) · [Tablas en CSV](IPMA_BI_434/Resultados/Tablas/)
+
 ## MICOM y análisis multigrupo en R
 
 Se evaluó la invarianza composicional (paso 2 de MICOM) antes de comparar las cinco rutas mediante el MGA de Henseler. Estas comparaciones usaron los cuatro constructos del modelo original, sin controles continuos. Los denominadores de MICOM cuentan los contrastes por constructo y par.
@@ -91,6 +105,7 @@ Los ítems se respondieron en una escala Likert de **1 (Totalmente en desacuerdo
 
 ## Informes y reproducción
 
+- [IPMA con BI como objetivo](IPMA_BI_434/README.md). Para regenerar las tablas, el mapa y el informe, ejecutar `Rscript --vanilla IPMA_BI_434/IPMA.R` desde la raíz del repositorio.
 - [Anexo de ajuste y controles](Anexo_AP3_y_controles.md). Comparación con y sin AP3 y código en R.
 - [MICOM entre las cinco encuestas](MICOM/README.md). Procedimiento, código en R, informe y tablas por par y constructo.
 - [MGA por encuesta de origen](MGA/README.md). Coeficientes por grupo, 50 contrastes y diagnóstico de remuestreo.

@@ -1,0 +1,45 @@
+IPMA con BI como objetivo. Verificación de la ejecución.
+Entrada: ADANCO_434_Ampliacion.xlsx | Hoja: Ampliacion | MD5: 98979815a8c68be05d63eb76e1c94cd9
+E1, E2, E3, E4 y E5: 168, 49, 55, 102 y 60. Total: 434 casos completos.
+Los 18 campos analíticos y la encuesta de origen coinciden en las 434 filas de ambos Excel.
+Máxima diferencia con las 9 estimaciones y sus límites PLSc de Comparar.R: 0.0000000000000004441
+Carga de AP3 en PLSc: 0.579404103636651
+R2 PLSc PEOU, PE y BI: 0.199460597140725, 0.30513415481162, 0.432364834216971
+Máxima diferencia de pesos estandarizados PLSc y PLS modo A: 0.0000000000000010547
+Máximo error de importancia y desempeño respecto a doIPMA: 0.000000000000000111 0.00000000000001421
+Máximo error frente a regresiones por puntuaciones (OLS): 0.000000000000001055
+Todos los pesos originales son positivos y se normalizaron por bloque.
+Se verificaron las 3 vías de AP y los efectos totales por inversión de matriz.
+               Modelo Intentos Admisibles Con_peso_negativo_admisibles  Semilla
+       PLSc principal     4999       4995                            0 20261219
+ PLS modo A para IPMA     4999       4999                            0 20261219
+ Inadmisibles
+            4
+            0
+R version 4.6.2 (2026-10-29)
+Platform: aarch64-apple-darwin27.0.0
+Running under: macOS Golden Gate 27.3.1
+
+Matrix products: default
+BLAS:   /opt/homebrew/Cellar/openblas/0.3.34/lib/libopenblasp-r0.3.34.dylib 
+LAPACK: /opt/homebrew/Cellar/r/4.6.2/lib/R/lib/libRlapack.dylib;  LAPACK version 3.12.1
+
+locale:
+[1] C.UTF-8/C.UTF-8/C.UTF-8/C/C.UTF-8/C.UTF-8
+
+time zone: America/Santiago
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] cSEM_0.7.1
+
+loaded via a namespace (and not attached):
+ [1] cellranger_1.1.0  readxl_1.6.0      magrittr_2.0.5    matrixStats_1.6.0
+ [5] glue_1.8.1        tibble_3.3.1      parallel_4.6.2    pkgconfig_2.0.3  
+ [9] pbivnorm_0.6.0    stats4_4.6.2      lifecycle_1.0.5   cli_3.6.6        
+[13] vctrs_0.7.4       lavaan_0.7-4      mnormt_2.1.2      compiler_4.6.2   
+[17] purrr_1.3.0       tools_4.6.2       pillar_1.11.1     quadprog_1.5-8   
+[21] rlang_1.3.0       crayon_1.5.3     
